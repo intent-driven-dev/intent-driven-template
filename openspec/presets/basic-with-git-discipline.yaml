@@ -1,0 +1,62 @@
+schema: intent-driven
+rules:
+  proposal:
+    - Must use grill-me skill
+  design:
+    - Must use c4-diagrams skill
+operations:
+  apply:
+    guidance:
+      - Must use test-driven-development skill
+  archive:
+    guidance:
+      - Must run OpenSpec Sync before archiving
+
+lifecycle:
+  actions:
+    check-proposal-on-main:
+      title: Check the proposal on main
+      description: Verify that the proposal files are clean and the same proposal state is committed on main.
+      instructions: |
+        Use the selected change's resolved change directory in its Git repository.
+        Check for staged, unstaged, and untracked files in that directory.
+        Compare its committed tree at HEAD with the tree at refs/heads/main,
+        including the preset metadata and all planning artifacts. Require both
+        trees to exist and match. If the directory is dirty, main is missing,
+        or the trees differ, pause apply for this change and explain which
+        proposal state needs to be committed or merged to main.
+    check-implementation-on-main:
+      title: Check the implementation on main
+      description: Verify that archive is running from main and the implementation has merged.
+      instructions: |
+        Check the current branch of the Git worktree where the archive will
+        write. Require main and verify that the change's implementation is
+        committed there. Use the implementation commits or merged PR and the
+        resulting files on main as evidence, including when a squash merge
+        changed commit IDs. A completed task list alone is insufficient.
+        If the branch or merge check fails, or the implementation cannot be
+        confirmed, pause archive for this change before any spec sync or move.
+        Explain what still needs to reach main or what evidence is missing.
+    commit-archive:
+      title: Commit this change's archive
+      description: Commit the archive move and spec sync changes for this change.
+      instructions: |
+        Use the original change directory, the actual archive destination, and
+        only the main spec paths created, modified, or deleted by this change's
+        sync. Compare with the state recorded before sync and archive. Stage
+        only the move and sync changes attributable to this change, including
+        deletions at the original paths. Keep unrelated changes and any
+        pre-existing edits on those paths out of the commit. Preserve unrelated
+        staged changes. If the archive edits cannot be isolated safely, pause
+        and explain the overlap. Inspect the exact diff to be committed before
+        creating the commit.
+  triggers:
+    - on: change.apply.before
+      action: check-proposal-on-main
+      mode: suggest
+    - on: change.archive.before
+      action: check-implementation-on-main
+      mode: suggest
+    - on: change.archive.completed
+      action: commit-archive
+      mode: suggest
