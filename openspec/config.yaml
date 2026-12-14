@@ -1,33 +1,7 @@
-schema: intent-driven
+presets:
+  - path: .
+    use: [basic]
 
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
-#
-#     Use senior-dev sub-agent for all src related work and senior-qa for acceptance tests.
-#     Do not optimize the batch the tasks for senior-dev and senior-qa, call them as many times as necessary in smaller batches as dev and qa work may be interleaved.
-
-rules:
-  proposal:
-    - Must use grill-me skill
-    # - Must use adversarial-authoring skill
-    # - Must use glossary skill
-  design:
-    - Must use c4-diagrams skill
-    # - Must use glossary skill
-  adr: # - Ask me which decisions to record
-  specs: # - Must use spec-as-source skill
-  tasks:
-    # - Must use spec-as-source skill
-
-operations:
-  apply:
-    guidance:
-      - Must use test-driven-development skill
-  archive:
-    guidance:
-      - Must run OpenSpec Sync before archiving
 skillsScope: project
 githubCopilot:
   cloudAgent: false

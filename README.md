@@ -2,6 +2,27 @@
 
 An [OpenSpec](https://github.com/Fission-AI/OpenSpec) template for Intent-Driven Development using OpenCode, Codex CLI, GitHub Copilot CLI, and Claude Code with the `proposal -> specs -> design -> adr -> tasks` workflow and optional collaboration workflows.
 
+## Start with a preset
+
+The template starts with `basic`. It uses `grill-me` to clarify the proposal, C4 diagrams for design, and test-driven development during implementation. To start a change, run the following command from the project root.
+
+```sh
+openspec new change add-search
+```
+
+### Try spec-as-source
+
+To try executable specifications in a fresh project, change `use: [basic]` to `use: [spec-as-source]` in [openspec/config.yaml](openspec/config.yaml). Then create a change:
+
+```sh
+openspec new change add-export
+openspec status --change add-export
+```
+
+Status shows `Preset: spec-as-source`. With this preset, you write Gherkin scenarios in the spec and use them as acceptance tests. The task list starts with getting those scenarios running.
+
+Each change uses one preset. If you already have active changes, keep their presets listed until those changes are archived. See [the bundled presets](openspec/presets/) for the rules each one enables.
+
 ## What's New In 2.0
 
 2.0 adds a basic setup for several agents: OpenCode, Codex CLI, GitHub Copilot CLI, and Claude Code. All of them share the same OpenSpec configuration, skills, and role instructions (`.agents/`), so you can switch between agents in the same repository at any time. Adding another agent is a small, additive change: a thin agent definition that points to the shared instructions in `.agents/agents/`.
@@ -30,7 +51,7 @@ Read the full walkthrough:
 
 ## Requirements
 
-- OpenSpec 2.0 or later
+- OpenSpec 2.4.0 or later
 - OpenCode 2.0 or later, Codex CLI, GitHub Copilot CLI, or Claude Code (any one is enough)
 
 ## How To Use This Template
@@ -61,7 +82,7 @@ Read and understand https://raw.githubusercontent.com/intent-driven-dev/intent-d
   including C4 diagrams, ADR authoring, and the OpenSpec lifecycle.
 - A bundled `test-driven-development` skill plus `senior-dev` and `senior-qa`
   subagents for test-first implementation and
-  acceptance-test work, routed via the `context` block in `openspec/config.yaml`.
+  acceptance-test work, which you can route via a `context` block in `openspec/config.yaml`.
 - A `grill-me` style of rigorous design interrogation, inspired by
   https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md.
 - ADRs for durable architectural decisions.
@@ -87,7 +108,7 @@ proposal -> specs -> design -> adr -> tasks
 
 ## Schema
 
-`openspec/config.yaml` already selects the bundled [`intent-driven` schema](openspec/schemas/intent-driven/schema.yaml). Learn how to tailor artifact workflows in [OpenSpec Custom Schemas](https://intent-driven.dev/blog/2026/02/12/openspec-custom-schemas/).
+Each bundled preset selects the [`intent-driven` schema](openspec/schemas/intent-driven/schema.yaml). Learn how to tailor artifact workflows in [OpenSpec Custom Schemas](https://intent-driven.dev/blog/2026/02/12/openspec-custom-schemas/).
 
 ## Skills
 
@@ -115,21 +136,8 @@ The bundled OpenSpec lifecycle skills are `openspec-new-change`, `openspec-propo
 | `acceptance-test-authoring` | `.agents/skills/` | Configures the acceptance runner, extraction, linting, and step definitions for `spec-as-source`. | Required by `spec-as-source` when configuring or changing acceptance-test infrastructure. |
 | `test-driven-development` | `.agents/skills/` | Guides strict red-green-refactor TDD: one behaviour per test, minimal implementation to pass, refactoring on green, with best-practice patterns and collaborator mocking guidance. | Loaded by `senior-dev`; enable routing by uncommenting the `context` lines in `openspec/config.yaml`. |
 
-Example configurations are available in `openspec/config.yaml` and `AGENTS.md`. You can comment/uncomment the skill references to enable them.
-
-The glossary skill is opt-in. For OpenSpec, uncomment `Must use glossary skill`
-under `rules.proposal` or `rules.design` in `openspec/config.yaml`, or add the
-same rule under another artifact ID such as `rules.specs`. Each rule applies to
-its own artifact type.
-
 OpenCode V2's native subagents power `openspec-bulk-apply-change` without extra plugins. Claude Code
 subagents cannot launch other subagents, so run the specialist roles from the main session there.
-
-## Experimental: Spec As Source
-
-The `spec-as-source` skill is an opt-in layer on the intent-driven schema that uses fenced Gherkin in OpenSpec specifications as the source for generating acceptance tests. To enable `spec-as-source` capability add the skill reference under both the `specs` and `tasks` rules in `openspec/config.yaml`.
-
-During `specs`, `spec-as-source` requires `gherkin-authoring` to author the fenced Gherkin scenarios. During `tasks`, it replaces the standard task template with acceptance-test-first work: configure and run the acceptance suite, then implement application work. Use `acceptance-test-authoring` to configure the runner, extraction, linting, and step definitions that execute the specifications. See [Behavior-Driven Development and Spec-Driven Development with OpenSpec](https://intent-driven.dev/blog/2026/07/17/behavior-driven-development-sdd-openspec/).
 
 ## Further Reading
 

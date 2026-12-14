@@ -1,0 +1,14 @@
+schema: intent-driven
+rules:
+  specs:
+    - Use the spec-as-source skill to author executable specifications.
+  tasks:
+    - Use the spec-as-source skill to plan acceptance-first tasks.
+operations:
+  apply:
+    guidance:
+      - Must use test-driven-development skill
+      - Use the acceptance-test-authoring skill for acceptance tests, step definitions, and runner setup.
+  archive:
+    guidance:
+      - Must run OpenSpec Sync before archiving
