@@ -1,0 +1,24 @@
+schema: intent-driven
+rules:
+  proposal:
+    - Use the grill-me skill to clarify the proposal.
+    - Use the glossary skill to establish consistent terminology.
+  design:
+    - Use the grill-me skill to examine design choices.
+    - Use the glossary skill to keep design terminology consistent.
+    - Use the c4-diagrams skill for design.
+  specs:
+    - Use the grill-me skill to clarify requirements and scenarios.
+    - Use the glossary skill to keep specification terminology consistent.
+    - Use the spec-as-source skill to author executable specifications.
+  tasks:
+    - Use the spec-as-source skill to plan acceptance-first tasks.
+operations:
+  apply:
+    guidance:
+      - Use the spec-as-source skill to drive implementation from executable specifications.
+      - Use the test-driven-development skill during implementation.
+      - Use the acceptance-test-authoring skill for acceptance tests, step definitions, and runner setup.
+  archive:
+    guidance:
+      - Must run OpenSpec Sync before archiving

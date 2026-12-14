@@ -23,6 +23,14 @@ Status shows `Preset: spec-as-source`. With this preset, you write Gherkin scena
 
 Each change uses one preset. If you already have active changes, keep their presets listed until those changes are archived. See [the bundled presets](openspec/presets/) for the rules each one enables.
 
+### Try all-in
+
+In a fresh project, change `use: [basic]` to `use: [all-in]` in [openspec/config.yaml](openspec/config.yaml). This preset uses `grill-me` and the glossary during proposal, design, and specs, plus executable specifications and acceptance-first implementation.
+
+```sh
+openspec new change add-reports
+```
+
 ## What's New In 2.0
 
 2.0 adds a basic setup for several agents: OpenCode, Codex CLI, GitHub Copilot CLI, and Claude Code. All of them share the same OpenSpec configuration, skills, and role instructions (`.agents/`), so you can switch between agents in the same repository at any time. Adding another agent is a small, additive change: a thin agent definition that points to the shared instructions in `.agents/agents/`.
