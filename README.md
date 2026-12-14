@@ -2,34 +2,15 @@
 
 An [OpenSpec](https://github.com/Fission-AI/OpenSpec) template for Intent-Driven Development using OpenCode, Codex CLI, GitHub Copilot CLI, and Claude Code with the `proposal -> specs -> design -> adr -> tasks` workflow and optional collaboration workflows.
 
-## Start with a preset
+## Optional presets
 
-The template starts with `basic`. It uses `grill-me` to clarify the proposal, C4 diagrams for design, and test-driven development during implementation. To start a change, run the following command from the project root.
+The template uses the inline workflow in [openspec/config.yaml](openspec/config.yaml) by default. Keep your project's business context under `context` in that file.
 
-```sh
-openspec new change add-search
-```
+With OpenSpec 2.4.0 or later, a fresh project can try a [bundled preset](openspec/presets/) by uncommenting the `presets` block and choosing a name under `use`. Remove the inline `schema`, `rules`, and `operations` blocks when using the preset's workflow settings. `basic` mirrors the default workflow, `spec-as-source` adds executable specs, and `all-in` adds glossary and design guidance alongside executable specs.
 
-### Try spec-as-source
+Run `openspec status --change <name>` to see which preset a change uses. Keep presets linked while active changes use them.
 
-To try executable specifications in a fresh project, change `use: [basic]` to `use: [spec-as-source]` in [openspec/config.yaml](openspec/config.yaml). Then create a change:
-
-```sh
-openspec new change add-export
-openspec status --change add-export
-```
-
-Status shows `Preset: spec-as-source`. With this preset, you write Gherkin scenarios in the spec and use them as acceptance tests. The task list starts with getting those scenarios running.
-
-Each change uses one preset. If you already have active changes, keep their presets listed until those changes are archived. See [the bundled presets](openspec/presets/) for the rules each one enables.
-
-### Try all-in
-
-In a fresh project, change `use: [basic]` to `use: [all-in]` in [openspec/config.yaml](openspec/config.yaml). This preset uses `grill-me` and the glossary during proposal, design, and specs, plus executable specifications and acceptance-first implementation.
-
-```sh
-openspec new change add-reports
-```
+`basic-with-git-discipline` previews lifecycle actions for workflows that handle them. The required `openspec-git-discipline` skill is configured in [AGENTS.md](AGENTS.md).
 
 ## What's New In 2.0
 
@@ -59,7 +40,7 @@ Read the full walkthrough:
 
 ## Requirements
 
-- OpenSpec 2.4.0 or later
+- OpenSpec 2.0 or later
 - OpenCode 2.0 or later, Codex CLI, GitHub Copilot CLI, or Claude Code (any one is enough)
 
 ## How To Use This Template
@@ -116,7 +97,7 @@ proposal -> specs -> design -> adr -> tasks
 
 ## Schema
 
-Each bundled preset selects the [`intent-driven` schema](openspec/schemas/intent-driven/schema.yaml). Learn how to tailor artifact workflows in [OpenSpec Custom Schemas](https://intent-driven.dev/blog/2026/02/12/openspec-custom-schemas/).
+`openspec/config.yaml` selects the [`intent-driven` schema](openspec/schemas/intent-driven/schema.yaml). Learn how to tailor artifact workflows in [OpenSpec Custom Schemas](https://intent-driven.dev/blog/2026/02/12/openspec-custom-schemas/).
 
 ## Skills
 
